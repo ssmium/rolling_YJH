@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤쩡 언니 생일 축하 메시지 🎀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh;
+  background: #fffde7;
+  font-family:'Gaegu',cursive;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* confetti bg */
+.bg-ribbon {
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+}
+.ribbon {
+  position:absolute;
+  width:18px; height:36px;
+  border-radius:4px;
+  opacity:0.35;
+  animation:ribbonFloat linear infinite;
+}
+@keyframes ribbonFloat {
+  0%{transform:translateY(-40px) rotate(0deg); opacity:0.4}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0}
+}
+
+.wrap {
+  position:relative; z-index:1;
+  max-width:480px; margin:0 auto;
+  padding:40px 24px 60px;
+}
+
+/* header */
+.top-title {
+  font-family:'Nanum Pen Script',cursive;
+  font-size:32px;
+  color:#e8507a;
+  text-align:center;
+  margin-bottom:6px;
+  line-height:1.4;
+}
+.top-sub {
+  text-align:center;
+  font-size:17px;
+  color:#b09090;
+  margin-bottom:32px;
+}
+
+/* step indicator */
+.steps {
+  display:flex; justify-content:center; gap:8px; margin-bottom:32px;
+}
+.step-dot {
+  width:10px; height:10px; border-radius:50%;
+  background:#ffc2d1; transition:all 0.3s;
+}
+.step-dot.active { background:#e8507a; transform:scale(1.3); }
+.step-dot.done { background:#ffb347; }
+
+/* cards */
+.step-card {
+  display:none;
+  background:white;
+  border-radius:28px;
+  padding:32px 24px;
+  box-shadow:6px 6px 0 #ffc2d1, 0 2px 20px rgba(255,133,161,0.1);
+  border:2px solid #ffc2d1;
+  animation:cardIn 0.4s ease;
+}
+.step-card.active { display:block; }
+@keyframes cardIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.step-title {
+  font-size:22px; font-weight:700; color:#3d2b4f;
+  text-align:center; margin-bottom:24px;
+}
+.step-title span { color:#e8507a; }
+
+/* envelope grid */
+.envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.envelope-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 8px; border-radius: 18px;
+  border: 2.5px solid #ffc2d1;
+  cursor: pointer; transition: all 0.2s;
+  background: #fff;
+}
+.envelope-opt:hover { transform: translateY(-4px); }
+.envelope-opt.selected {
+  border-color: #e8507a;
+  background: #fff0f5;
+  box-shadow: 0 0 0 3px rgba(232,80,122,0.15);
+  transform: translateY(-4px);
+}
+.envelope-name { font-size: 13px; color: #7a5060; }
+
+/* nickname input */
+.input-wrap { margin-bottom:18px; }
+.input-label { font-size:16px; color:#7a5060; margin-bottom:8px; display:block; }
+.input-field {
+  width:100%; padding:14px 16px;
+  border:2.5px solid #ffc2d1; border-radius:16px;
+  font-family:'Gaegu',cursive; font-size:18px;
+  color:#3d2b4f; outline:none; background:#fff9fb;
+  transition:border-color 0.2s;
+}
+.input-field:focus { border-color:#e8507a; }
+
+/* message textarea */
+.msg-textarea {
+  width:100%; min-height:160px;
+  padding:16px; border:2.5px dashed #ffc2d1; border-radius:16px;
+  font-family:'Gaegu',cursive; font-size:18px;
+  color:#3d2b4f; resize:none; outline:none; background:#fffdf5;
+  line-height:1.7; transition:border-color 0.2s;
+}
+.msg-textarea:focus { border-color:#e8507a; }
+.char-count { text-align:right; font-size:14px; color:#c0a0a0; margin-top:6px; }
+
+/* buttons */
+.btn-next {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg,#ff85a1,#e8507a);
+  color:white; border:none; border-radius:18px;
+  font-family:'Gaegu',cursive; font-size:21px; font-weight:700;
+  cursor:pointer; margin-top:20px;
+  box-shadow:0 6px 18px rgba(232,80,122,0.3), 3px 3px 0 rgba(232,80,122,0.25);
+  transition:transform 0.15s, box-shadow 0.15s;
+  position:relative; overflow:hidden;
+}
+.btn-next::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent); }
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(232,80,122,0.35); }
+.btn-next:active { transform:translateY(1px); }
+.btn-next:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.btn-back {
+  width:100%; padding:12px;
+  background:transparent; color:#c0a0b0;
+  border:2px solid #ffc2d1; border-radius:18px;
+  font-family:'Gaegu',cursive; font-size:17px;
+  cursor:pointer; margin-top:10px;
+  transition:all 0.2s;
+}
+.btn-back:hover { background:#fff0f5; color:#e8507a; }
+
+/* edit mode */
+.edit-card { background:linear-gradient(135deg,#fff0f6,#f5e8ff); }
+.edit-list { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.edit-item {
+  background:white; border:2px solid #ffc2d1; border-radius:16px;
+  padding:14px 16px; cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:12px;
+}
+.edit-item:hover { border-color:#e8507a; transform:translateX(4px); }
+.edit-item-candle { font-size:24px; flex-shrink:0; }
+.edit-item-info { flex:1; min-width:0; }
+.edit-item-nick { font-size:17px; color:#e8507a; font-weight:700; }
+.edit-item-msg { font-size:14px; color:#a08090; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.edit-item-date { font-size:12px; color:#c0b0b8; }
+.pwd-input-wrap { display:flex; gap:8px; justify-content:center; margin:16px 0; }
+.pwd-digit {
+  width:52px; height:60px; border:2.5px solid #ffc2d1; border-radius:14px;
+  text-align:center; font-family:'Gaegu',cursive; font-size:28px; font-weight:700;
+  color:#e8507a; background:#fff9fb; outline:none; transition:border-color 0.2s;
+}
+.pwd-digit:focus { border-color:#e8507a; }
+.edit-empty { text-align:center; font-size:17px; color:#c0a0b0; padding:20px 0; }
+.mode-toggle { text-align:center; margin-bottom:20px; }
+.mode-toggle-btn {
+  background:transparent; border:2px solid #ffc2d1; border-radius:999px;
+  padding:7px 20px; font-family:'Gaegu',cursive; font-size:15px; color:#c774a0;
+  cursor:pointer; transition:all 0.2s;
+}
+.mode-toggle-btn:hover { background:#fff0f5; color:#e8507a; border-color:#e8507a; }
+
+/* success screen */
+#success-screen {
+  display:none; text-align:center; padding:20px 0;
+  animation:cardIn 0.5s ease;
+}
+.success-cake { font-size:80px; margin-bottom:16px; animation:cakeBob 2s ease-in-out infinite; }
+@keyframes cakeBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.success-title {
+  font-family:'Nanum Pen Script',cursive;
+  font-size:36px; color:#e8507a; margin-bottom:12px;
+}
+.success-msg { font-size:18px; color:#7a5060; line-height:1.8; margin-bottom:24px; }
+.success-candle-preview {
+  display:inline-flex; flex-direction:column; align-items:center;
+  background:#fff0f5; border:2px solid #ffc2d1;
+  border-radius:20px; padding:16px 28px; margin-bottom:20px;
+  box-shadow:3px 3px 0 #ffc2d1;
+}
+.preview-name { font-size:20px; color:#e8507a; font-weight:700; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<div class="bg-ribbon" id="bg-ribbon"></div>
+
+<div class="wrap">
+  <div class="top-title">💌 윤쩡 언니에게<br>편지를 남겨요!</div>
+  <div class="top-sub">케이크 롤링페이퍼에 올라갈 거예요 🎂</div>
+
+  <div class="steps">
+    <div class="step-dot active" id="dot-0"></div>
+    <div class="step-dot" id="dot-1"></div>
+    <div class="step-dot" id="dot-2"></div>
+    <div class="step-dot" id="dot-3"></div>
+  </div>
+
+  <!-- STEP 1: 닉네임 -->
+  <div class="step-card active" id="step-0">
+    <div class="step-title">닉네임을 <span>입력</span>해주세요!</div>
+    <div class="input-wrap">
+      <label class="input-label">이름 또는 별명</label>
+      <input class="input-field" id="nickname-input" type="text" placeholder="예) 솔이동생, 미나 등" maxlength="10">
+    </div>
+    <button class="btn-next" onclick="goStep(1)" id="btn-step0">다음으로 →</button>
+    <div style="height:28px"></div>
+    <div class="mode-toggle">
+      <button class="mode-toggle-btn" onclick="showEditMode()">✏️ 내 편지 수정하기</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: 봉투 선택 -->
+  <div class="step-card" id="step-1">
+    <div class="step-title">봉투를 <span>선택</span>해주세요!</div>
+    <div class="envelope-grid" id="envelope-grid"></div>
+    <button class="btn-next" onclick="goStep(2)" id="btn-step1" disabled>다음으로 →</button>
+    <button class="btn-back" onclick="goStep(0)">← 이전</button>
+  </div>
+
+  <!-- STEP 3: 메시지 + 비밀번호 -->
+  <div class="step-card" id="step-2">
+    <div class="step-title">💌 메시지를 남겨주세요!</div>
+    <textarea class="msg-textarea" id="msg-input" placeholder="따뜻한 메시지를 남겨주세요!&#10;&#10;150자 이내" maxlength="150"></textarea>
+    <div class="char-count"><span id="char-now">0</span> / 150</div>
+    <div class="input-wrap" style="margin-top:16px">
+      <label class="input-label">🔒 비밀번호 4자리 (나중에 수정할 때 필요해요)</label>
+      <input class="input-field" id="pwd-input" type="password" placeholder="숫자 4자리" maxlength="4" inputmode="numeric">
+    </div>
+    <button class="btn-next" onclick="submitMessage()" id="btn-step2" disabled>작성 완료 🎉</button>
+    <button class="btn-back" onclick="goStep(1)">← 이전</button>
+  </div>
+
+  <!-- EDIT MODE: 편지 목록 -->
+  <div class="step-card edit-card" id="edit-list-card" style="display:none">
+    <div class="step-title">✏️ 내 편지 <span>찾기</span></div>
+    <div id="edit-list" class="edit-list"></div>
+    <button class="btn-back" onclick="hideEditMode()">← 돌아가기</button>
+  </div>
+
+  <!-- EDIT MODE: 비밀번호 확인 -->
+  <div class="step-card edit-card" id="edit-pwd-card" style="display:none">
+    <div class="step-title">🔒 비밀번호를 <span>입력</span>해주세요</div>
+    <div class="pwd-input-wrap">
+      <input class="pwd-digit" id="pwd-0" type="password" maxlength="1" inputmode="numeric">
+      <input class="pwd-digit" id="pwd-1" type="password" maxlength="1" inputmode="numeric">
+      <input class="pwd-digit" id="pwd-2" type="password" maxlength="1" inputmode="numeric">
+      <input class="pwd-digit" id="pwd-3" type="password" maxlength="1" inputmode="numeric">
+    </div>
+    <div id="pwd-error" style="text-align:center;color:#e8507a;font-size:16px;display:none">❌ 비밀번호가 틀렸어요!</div>
+    <button class="btn-next" onclick="confirmEditPwd()" id="btn-edit-pwd">확인 →</button>
+    <button class="btn-back" onclick="showEditMode()">← 이전</button>
+  </div>
+
+  <!-- EDIT MODE: 메시지 수정 -->
+  <div class="step-card edit-card" id="edit-msg-card" style="display:none">
+    <div class="step-title">✏️ 메시지 <span>수정</span></div>
+    <textarea class="msg-textarea" id="edit-msg-input" maxlength="150"></textarea>
+    <div class="char-count"><span id="edit-char-now">0</span> / 150</div>
+    <button class="btn-next" onclick="submitEdit()" id="btn-edit-submit">수정 완료 🎉</button>
+    <button class="btn-back" onclick="showEditPwd()">← 이전</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-cake">🎂</div>
+    <div class="success-title">편지가 전달됐어요!</div>
+    <div class="success-candle-preview">
+      <div style="font-size:52px" id="preview-envelope">💌</div>
+      <div class="preview-name" id="preview-name"></div>
+    </div>
+    <div class="success-msg">
+      윤쩡 언니 롤링페이퍼에<br>
+      <strong id="preview-nick"></strong>님의 편지가 도착했어요 🌟<br>
+      3월 23일에 확인할 수 있을 거예요!
+    </div>
+  </div>
+
+  <!-- EDIT SUCCESS -->
+  <div id="edit-success-screen" style="display:none;text-align:center;padding:20px 0;animation:cardIn 0.5s ease">
+    <div style="font-size:72px;margin-bottom:16px">✏️</div>
+    <div style="font-family:'Nanum Pen Script',cursive;font-size:34px;color:#e8507a;margin-bottom:12px">수정됐어요!</div>
+    <div style="font-size:18px;color:#7a5060;line-height:1.8">메시지가 업데이트됐어요 🌟</div>
+  </div>
+
+</div>
+
+<script>
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyN6DCVE453lKxulOgz4huTK_jqJP1XxBQh2JzLALT813qdUIFxfZxW6tU0kkTPas3E3g/exec';
+
+const ENVELOPES = [
+  { id:'pink',   name:'핑크', color:'#ffc2d1', heart:'#ff6b8a' },
+  { id:'yellow', name:'노랑', color:'#ffd6a5', heart:'#ffaa00' },
+  { id:'purple', name:'보라', color:'#e8d5f5', heart:'#b076d8' },
+  { id:'mint',   name:'민트', color:'#b5ead7', heart:'#30c890' },
+  { id:'red',    name:'레드', color:'#ffb3b3', heart:'#ff3850' },
+  { id:'blue',   name:'블루', color:'#a8c8f0', heart:'#4090e0' },
+];
+
+// 캔들 컬러 (birthday_unni와 호환용 — candle 필드에 envelope id 저장)
+const CANDLE_COLORS_COMPAT = {
+  pink:   {body:'#ffc2d1',stripe:'#ff85a1',flame:'#e8507a'},
+  yellow: {body:'#ffd6a5',stripe:'#ffaa50',flame:'#ff8c00'},
+  purple: {body:'#e8d5f5',stripe:'#b076d8',flame:'#9b6abf'},
+  mint:   {body:'#b5ead7',stripe:'#60c8a0',flame:'#30a880'},
+  red:    {body:'#ffb3b3',stripe:'#ff7070',flame:'#ff6b35'},
+  blue:   {body:'#a8c8f0',stripe:'#6090d8',flame:'#4070c0'},
+};
+
+let selectedEnvelope = null;
+let currentStep = 0;
+let editTarget = null;
+
+// ---- 봉투 그리드 ----
+function buildEnvelopeGrid() {
+  const grid = document.getElementById('envelope-grid');
+  grid.innerHTML = '';
+  ENVELOPES.forEach(e => {
+    const div = document.createElement('div');
+    div.className = 'envelope-opt';
+    div.dataset.id = e.id;
+    div.style.borderColor = e.color;
+    div.style.background = e.color + '55';
+    div.innerHTML = `
+      <svg width="54" height="44" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg">
+        <!-- 봉투 몸통 -->
+        <rect x="2" y="10" width="50" height="32" rx="4" fill="white" stroke="${e.color}" stroke-width="2"/>
+        <!-- 봉투 플랩 -->
+        <path d="M2 10 L27 28 L52 10" fill="none" stroke="${e.color}" stroke-width="2" stroke-linejoin="round"/>
+        <!-- 하트 -->
+        <path d="M27 20 C27 20 22 15 19 17 C16 19 16 23 19 25 L27 33 L35 25 C38 23 38 19 35 17 C32 15 27 20 27 20Z" fill="${e.heart}"/>
+      </svg>
+      <span class="envelope-name">${e.name}</span>
+    `;
+    div.onclick = () => selectEnvelope(e.id, div);
+    grid.appendChild(div);
+  });
+}
+
+function envelopeHeart(color) { return ''; }
+
+function selectEnvelope(id, el) {
+  document.querySelectorAll('.envelope-opt').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedEnvelope = ENVELOPES.find(e => e.id === id);
+  document.getElementById('btn-step1').disabled = false;
+}
+
+// ---- STEP NAV ----
+function goStep(n) {
+  if (n === 1 && !document.getElementById('nickname-input').value.trim()) {
+    document.getElementById('nickname-input').focus(); return;
+  }
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.getElementById('dot-' + currentStep).classList.remove('active');
+  document.getElementById('dot-' + currentStep).classList.add('done');
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  document.getElementById('dot-' + currentStep).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ---- SUBMIT ----
+async function submitMessage() {
+  const nick = document.getElementById('nickname-input').value.trim();
+  const msg  = document.getElementById('msg-input').value.trim();
+  const pwd  = document.getElementById('pwd-input').value.trim();
+  if (!nick || !msg || !selectedEnvelope || pwd.length < 4) return;
+
+  const btn = document.getElementById('btn-step2');
+  btn.disabled = true;
+  btn.textContent = '전송 중... 🌸';
+
+  try {
+    const formData = new FormData();
+    formData.append('nick',   nick);
+    formData.append('msg',    msg);
+    formData.append('candle', selectedEnvelope.id); // 호환성 유지
+    formData.append('date',   new Date().toLocaleDateString('ko-KR'));
+    formData.append('pwd',    pwd);
+    await fetch(SHEET_URL, { method:'POST', mode:'no-cors', body: formData });
+  } catch(e) { console.log('전송:', e); }
+
+  document.getElementById('step-2').classList.remove('active');
+  document.getElementById('success-screen').style.display = 'block';
+  document.getElementById('preview-envelope').textContent = selectedEnvelope.emoji;
+  document.getElementById('preview-name').textContent = nick;
+  document.getElementById('preview-nick').textContent = nick;
+  launchConfetti();
+}
+
+// ---- EDIT MODE ----
+async function showEditMode() {
+  hideAllCards();
+  document.getElementById('edit-list-card').style.display = 'block';
+  const listEl = document.getElementById('edit-list');
+  listEl.innerHTML = '<div class="edit-empty">불러오는 중... 🌸</div>';
+
+  let msgs = [];
+  try {
+    const res = await fetch(SHEET_URL);
+    msgs = await res.json();
+  } catch(e) {
+    msgs = [];
+  }
+  if (!msgs.length) {
+    listEl.innerHTML = '<div class="edit-empty">아직 메시지가 없어요 😢</div>';
+    return;
+  }
+  listEl.innerHTML = '';
+  const envelopes = ['💌','💛','🩷','💜','🩵','❤️'];
+  msgs.forEach((m, i) => {
+    const env = ENVELOPES.find(x => x.id === m.candle) || ENVELOPES[0];
+    const item = document.createElement('div');
+    item.className = 'edit-item';
+    item.innerHTML = `
+      <div class="edit-item-candle" style="font-size:28px">${env.emoji}</div>
+      <div class="edit-item-info">
+        <div class="edit-item-nick">${m.nick}</div>
+        <div class="edit-item-msg">${m.msg}</div>
+        <div class="edit-item-date">${m.date}</div>
+      </div>
+      <div style="color:#ffc2d1;font-size:20px">›</div>
+    `;
+    item.onclick = () => { editTarget = m; showEditPwd(); };
+    listEl.appendChild(item);
+  });
+}
+
+function hideEditMode() {
+  hideAllCards();
+  document.getElementById('step-0').classList.add('active');
+  currentStep = 0;
+}
+
+function hideAllCards() {
+  document.querySelectorAll('.step-card').forEach(c => {
+    c.classList.remove('active');
+    c.style.display = 'none';
+  });
+  // step cards는 display:none 대신 class로 제어
+  ['step-0','step-1','step-2'].forEach(id => {
+    document.getElementById(id).style.display = '';
+  });
+}
+
+function showEditPwd() {
+  hideAllCards();
+  document.getElementById('edit-pwd-card').style.display = 'block';
+  document.getElementById('pwd-error').style.display = 'none';
+  ['pwd-0','pwd-1','pwd-2','pwd-3'].forEach(id => document.getElementById(id).value = '');
+  // 자동 다음칸 이동
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('pwd-' + i);
+    el.oninput = () => {
+      if (el.value && i < 3) document.getElementById('pwd-' + (i+1)).focus();
+    };
+  }
+  setTimeout(() => document.getElementById('pwd-0').focus(), 100);
+}
+
+async function confirmEditPwd() {
+  const pwd = ['pwd-0','pwd-1','pwd-2','pwd-3'].map(id => document.getElementById(id).value).join('');
+  if (pwd.length < 4) return;
+
+  const btn = document.getElementById('btn-edit-pwd');
+  btn.disabled = true;
+  btn.textContent = '확인 중... 🌸';
+
+  try {
+    const formData = new FormData();
+    formData.append('action',   'edit');
+    formData.append('rowIndex', editTarget.rowIndex);
+    formData.append('msg',      editTarget.msg); // 임시 — 비밀번호만 체크
+    formData.append('pwd',      pwd);
+    const res = await fetch(SHEET_URL, { method:'POST', mode:'no-cors', body: formData });
+    // no-cors라 응답 못 읽음 — 일단 수정 화면으로 이동
+    editTarget._pwd = pwd;
+    showEditMsg();
+  } catch(e) {
+    document.getElementById('pwd-error').style.display = 'block';
+  }
+  btn.disabled = false;
+  btn.textContent = '확인 →';
+}
+
+function showEditMsg() {
+  hideAllCards();
+  document.getElementById('edit-msg-card').style.display = 'block';
+  const ta = document.getElementById('edit-msg-input');
+  ta.value = editTarget.msg;
+  document.getElementById('edit-char-now').textContent = editTarget.msg.length;
+  ta.oninput = () => document.getElementById('edit-char-now').textContent = ta.value.length;
+}
+
+async function submitEdit() {
+  const newMsg = document.getElementById('edit-msg-input').value.trim();
+  if (!newMsg) return;
+
+  const btn = document.getElementById('btn-edit-submit');
+  btn.disabled = true;
+  btn.textContent = '수정 중... 🌸';
+
+  try {
+    const formData = new FormData();
+    formData.append('action',   'edit');
+    formData.append('rowIndex', editTarget.rowIndex);
+    formData.append('msg',      newMsg);
+    formData.append('pwd',      editTarget._pwd);
+    await fetch(SHEET_URL, { method:'POST', mode:'no-cors', body: formData });
+  } catch(e) { console.log(e); }
+
+  hideAllCards();
+  document.getElementById('edit-success-screen').style.display = 'block';
+  launchConfetti();
+}
+
+// ---- INIT ----
+document.addEventListener('DOMContentLoaded', () => {
+  buildEnvelopeGrid();
+  buildRibbons();
+
+  document.getElementById('msg-input').addEventListener('input', () => {
+    const len = document.getElementById('msg-input').value.length;
+    document.getElementById('char-now').textContent = len;
+    const pwd = document.getElementById('pwd-input').value;
+    document.getElementById('btn-step2').disabled = len < 5 || pwd.length < 4;
+  });
+  document.getElementById('pwd-input').addEventListener('input', () => {
+    const len = document.getElementById('msg-input').value.length;
+    const pwd = document.getElementById('pwd-input').value;
+    document.getElementById('btn-step2').disabled = len < 5 || pwd.length < 4;
+  });
+  document.getElementById('nickname-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') goStep(1);
+  });
+});
+
+// ---- CONFETTI ----
+function launchConfetti() {
+  const colors = ['#ff85a1','#ffc2d1','#ffb347','#b5ead7','#e8d5f5','#fff3b0'];
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.style.cssText = `position:fixed;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}vw;top:-20px;z-index:9999;pointer-events:none;border-radius:${Math.random()>0.5?'50%':'2px'};animation:confettiFall ${2+Math.random()*2}s linear forwards`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+// ---- RIBBONS ----
+function buildRibbons() {
+  const colors = ['#ffb3c6','#ffd6a5','#caffbf','#a0c4ff','#e8d5f5','#fdffb6'];
+  const wrap = document.getElementById('bg-ribbon');
+  for (let i = 0; i < 18; i++) {
+    const r = document.createElement('div');
+    r.className = 'ribbon';
+    r.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*8}s;width:${10+Math.random()*12}px;height:${20+Math.random()*24}px;border-radius:${Math.random()*8}px;transform:rotate(${Math.random()*60-30}deg)`;
+    wrap.appendChild(r);
+  }
+}
+</script>
+
+<style>
+@keyframes confettiFall {
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(540deg);opacity:0}
+}
+</style>
+</body>
+</html>
